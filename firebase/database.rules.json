@@ -1,0 +1,104 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+
+    "devices": {
+      "$deviceId": {
+        "telemetry": {
+          "soilMoisture": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "rawSensor": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095"
+          },
+          "pumpStatus": { ".validate": "newData.isBoolean()" },
+          "lastUpdate": { ".validate": "newData.isNumber()" },
+          "deviceOnline": { ".validate": "newData.isBoolean()" },
+          "sensorValid": { ".validate": "newData.isBoolean()" },
+          "protectionActive": { ".validate": "newData.isBoolean()" },
+          "$other": { ".validate": true }
+        },
+        "control": {
+          "mode": {
+            ".validate": "newData.isString() && (newData.val() == 'AUTO' || newData.val() == 'MANUAL')"
+          },
+          "manualPumpCommand": { ".validate": "newData.isBoolean()" },
+          "command": {
+            "id": { ".validate": "newData.isString()" },
+            "pumpOn": { ".validate": "newData.isBoolean()" },
+            "action": {
+              ".validate": "newData.isString() && (newData.val() == 'PUMP_ON' || newData.val() == 'PUMP_OFF')"
+            },
+            "issuedAt": { ".validate": "newData.isNumber()" },
+            "status": { ".validate": "newData.isString()" },
+            "$other": { ".validate": true }
+          },
+          "commandAck": {
+            "id": { ".validate": "newData.isString()" },
+            "success": { ".validate": "newData.isBoolean()" },
+            "executedAt": { ".validate": "newData.isNumber()" },
+            "message": { ".validate": "newData.isString()" },
+            "$other": { ".validate": true }
+          },
+          "$other": { ".validate": true }
+        },
+        "settings": {
+          "dryThreshold": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "wetThreshold": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "maxPumpDuration": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 120"
+          },
+          "sensorInterval": {
+            ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 3600"
+          },
+          "$other": { ".validate": true }
+        },
+        "status": {
+          "protectionActive": { ".validate": "newData.isBoolean()" },
+          "protectionReason": { ".validate": "newData.isString()" },
+          "sensorValid": { ".validate": "newData.isBoolean()" },
+          "lastPumpEvent": { ".validate": "newData.isNumber()" },
+          "pumpOnSince": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": true }
+        },
+        "$other": { ".validate": true }
+      }
+    },
+
+    "history": {
+      "$deviceId": {
+        "sensor": {
+          ".indexOn": ["timestamp"],
+          "$entry": {
+            "timestamp": { ".validate": "newData.isNumber()" },
+            "soilMoisture": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "rawSensor": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": true }
+          }
+        },
+        "pump": {
+          ".indexOn": ["timestamp"],
+          "$entry": {
+            "timestamp": { ".validate": "newData.isNumber()" },
+            "event": {
+              ".validate": "newData.isString() && (newData.val() == 'ON' || newData.val() == 'OFF')"
+            },
+            "mode": {
+              ".validate": "newData.isString() && (newData.val() == 'AUTO' || newData.val() == 'MANUAL')"
+            },
+            "durationSeconds": { ".validate": "newData.isNumber()" },
+            "reason": { ".validate": "newData.isString()" },
+            "$other": { ".validate": true }
+          }
+        }
+      }
+    }
+  }
+}

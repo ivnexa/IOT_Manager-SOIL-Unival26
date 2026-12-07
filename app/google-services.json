@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "905723132111",
+    "firebase_url": "https://iot-2026-1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "iot-2026-1",
+    "storage_bucket": "iot-2026-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:905723132111:android:1e767a1c418c6f24565fba",
+        "android_client_info": {
+          "package_name": "com.unival.iotmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlXrz-nKNpT5RmvuXzN_qGllP8zaiAd3M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

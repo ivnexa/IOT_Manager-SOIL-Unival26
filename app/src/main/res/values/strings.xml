@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IOT Manager</string>
+    <string name="notification_channel_name">Peringatan Sistem</string>
+    <string name="notification_channel_description">Peringatan kelembapan tanah, pompa, sensor, dan koneksi ESP8266</string>
+</resources>
